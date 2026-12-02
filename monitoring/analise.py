@@ -17,6 +17,7 @@ Cada comando imprime o relatório em Markdown e grava .md e .png em --saida (pad
 import argparse
 import json
 import math
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -241,6 +242,7 @@ def main() -> None:
         for var in PRINCIPAIS:
             figura_drift(ref, prod, var).savefig(saida / f"drift_{var}.png", dpi=120)
     (saida / f"{args.comando}.md").write_text(texto + "\n", encoding="utf-8")
+    sys.stdout.reconfigure(encoding="utf-8")  # no Windows, pipe ou `> arquivo` usaria cp1252
     print(texto)
     print(f"\nGravado em {saida}/")
 
