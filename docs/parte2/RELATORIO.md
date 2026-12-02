@@ -103,3 +103,41 @@ consumo, pouco para concluir.
   cliente, que entraria num SLA medido de ponta a ponta.
 - O **PSI** com uma categoria vazia na referência depende do valor escolhido para trocar
   o zero (0,0001). A leitura "mudança grande" não muda com esse valor, mas o número muda.
+
+## Referências
+
+**Teste KS e valor crítico.** O valor crítico de duas amostras ao nível α é
+c(α)·√((n+m)/(n·m)), com c(α) = √(−ln(α/2)/2). Para α = 5%, c = 1,358
+(`ks_critico` em `monitoring/analise.py`).
+
+- KOLMOGOROV, A. N. Sulla determinazione empirica di una legge di distribuzione.
+  *Giornale dell'Istituto Italiano degli Attuari*, v. 4, p. 83–91, 1933.
+- SMIRNOV, N. Table for estimating the goodness of fit of empirical distributions.
+  *Annals of Mathematical Statistics*, v. 19, n. 2, p. 279–281, 1948.
+
+**PSI e as faixas 0,1 / 0,25** (estável abaixo de 0,1, mudança moderada até 0,25,
+mudança grande acima).
+
+- SIDDIQI, N. *Credit Risk Scorecards: Developing and Implementing Intelligent Credit
+  Scoring*. Hoboken: Wiley, 2006.
+- YURDAKUL, B. *Statistical Properties of Population Stability Index*. Tese (Doutorado),
+  Western Michigan University, Kalamazoo, 2018.
+
+**Percentis e SLA.** Os percentis usam interpolação linear (`np.percentile`), o tipo 7
+de Hyndman e Fan.
+
+- HYNDMAN, R. J.; FAN, Y. Sample quantiles in statistical packages. *The American
+  Statistician*, v. 50, n. 4, p. 361–365, 1996.
+- BEYER, B.; JONES, C.; PETOFF, J.; MURPHY, N. R. *Site Reliability Engineering: How
+  Google Runs Production Systems*. Sebastopol: O'Reilly, 2016. Cap. 4, Service Level
+  Objectives.
+- DEAN, J.; BARROSO, L. A. The tail at scale. *Communications of the ACM*, v. 56, n. 2,
+  p. 74–80, 2013.
+
+**Boxplot e gráfico de violino.** Bigodes a 1,5 IQR, como em Tukey.
+
+- TUKEY, J. W. *Exploratory Data Analysis*. Reading: Addison-Wesley, 1977.
+- McGILL, R.; TUKEY, J. W.; LARSEN, W. A. Variations of box plots. *The American
+  Statistician*, v. 32, n. 1, p. 12–16, 1978.
+- HINTZE, J. L.; NELSON, R. D. Violin plots: a box plot-density trace synergism. *The
+  American Statistician*, v. 52, n. 2, p. 181–184, 1998.
