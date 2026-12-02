@@ -20,6 +20,20 @@ pedidos marcados e segue cada um pelo log, `/monitor/variaveis`, `/metrics`, Pro
 Loki, Grafana e DuckDB, imprimindo `OK` ou `FALHOU` por item. A saída de uma execução
 num clone limpo está em [`docs/evidencias_av2.txt`](../docs/evidencias_av2.txt).
 
+## Parte 2
+
+A Parte 2 da AV2 (estatísticas de monitoramento) usa o log e o conjunto de referência
+descritos aqui. Os materiais estão em [`docs/parte2/`](../docs/parte2/):
+
+| Item do enunciado | Onde está |
+|---|---|
+| Relatório com resultados e referências bibliográficas | [`RELATORIO.md`](../docs/parte2/RELATORIO.md) |
+| Manual de uso dos scripts e do dashboard | [`MANUAL.md`](../docs/parte2/MANUAL.md) |
+| 1. Percentis, boxplot e violino do tempo de resposta | `uv run just latencia` ([`analise.py`](analise.py)) |
+| 2. Conjuntos de referência e de produção (100 pedidos cada) | `referencia/referencia.jsonl` e `producao/requisicoes.jsonl` |
+| 3. KS (`entrada_nitidez_512`) e PSI (`saida_status`) | `uv run just drift` ([`analise.py`](analise.py)) |
+| Extra: dashboard Streamlit | `uv run just dashboard` ([`dashboard.py`](dashboard.py)) |
+
 ## 1. Do zero até ver o rastro evoluir
 
 Pré-requisitos: os mesmos do README principal (uv, Ollama com `qwen2.5vl:3b`). Os
