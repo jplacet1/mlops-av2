@@ -13,6 +13,10 @@ foto ──► POST /extract ──► checagem de nitidez ──► qwen2.5vl:3
 > Prometheus, DuckDB, `/monitor/variaveis`) estão documentados em
 > [`monitoring/README.md`](monitoring/README.md). Este README continua descrevendo o
 > serviço da AV1.
+>
+> **AV2, Parte 2 (estatísticas de monitoramento):** relatório em
+> [`docs/parte2/RELATORIO.md`](docs/parte2/RELATORIO.md) e manual dos scripts e do
+> dashboard em [`docs/parte2/MANUAL.md`](docs/parte2/MANUAL.md).
 
 ## Modelo
 

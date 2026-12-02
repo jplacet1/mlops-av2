@@ -61,3 +61,21 @@ planilha a="docs/metrics/snapshot_a.txt" b="docs/metrics/snapshot_b.txt":
 # Confere de ponta a ponta o log, o /metrics e todos os extras (serviço e stack no ar)
 verificar:
     uv run python -m monitoring.verificar
+
+# --- AV2, Parte 2 (ver monitoring/README.md, seção "Parte 2") ---
+
+# Sobe o serviço gravando o log em producao/ em vez de logs/ (conjunto de produção)
+serve-producao:
+    MONITOR_LOG_DIR=producao uv run bentoml serve service:LeituraMedidor --port 3000
+
+# Item 1: percentis, boxplot e violino do tempo de resposta
+latencia log="producao/requisicoes.jsonl" sla="15000":
+    uv run python -m monitoring.analise latencia {{log}} --sla-ms {{sla}}
+
+# Item 3: KS e PSI entre referência e produção
+drift ref="referencia/referencia.jsonl" prod="producao/requisicoes.jsonl":
+    uv run python -m monitoring.analise drift {{ref}} {{prod}}
+
+# Extra: dashboard em http://localhost:8501
+dashboard:
+    uv run streamlit run monitoring/dashboard.py
